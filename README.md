@@ -15,7 +15,8 @@ this is as hello world as possible.. the only features are
 ## Quick start / Install
 
 1. Install `torch` and `sentence-transformers`, and build or download llama.cpp.
-2. Fill in `LLAMA_BIN`, `MODEL_PATH` and `VECTOR_DIR` at the top of `llm.py`.
+2. Cache the `BAAI/bge-base-en-v1.5` sentence-transformers model before the first run; the memory store loads it with `local_files_only=True`.
+3. Fill in `LLAMA_BIN`, `MODEL_PATH` and `VECTOR_DIR` at the top of `llm.py`.
 
 ## Platforms
 
@@ -31,7 +32,7 @@ python llm.py "remember this: I like concise answers"
 ## Notes
 
 - `llm.py` prints whatever the model says, thinking included.
-- `llm/vector/store.py` is the memory: the five closest stored sentences go into each prompt.
+- `llm/vector/store.py` retrieves up to five closest stored sentences. They are printed before the model response; only your message is passed to llama.cpp.
 - `llm/config.json` has model slots but nothing reads it yet.
 
 ## Building
