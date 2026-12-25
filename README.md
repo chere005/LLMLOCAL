@@ -18,30 +18,33 @@ this is as hello world as possible.. the only features are
 2. Cache the `BAAI/bge-base-en-v1.5` sentence-transformers model before the first run; the memory store loads it with `local_files_only=True`.
 3. Fill in `LLAMA_BIN`, `MODEL_PATH` and `VECTOR_DIR` at the top of `llm.py`.
 
-## Platforms
-
-- Anywhere Python and llama.cpp run. Embeddings on CPU.
-
-## Usage
-
 ```sh
 python llm.py "your message here"
 python llm.py "remember this: I like concise answers"
 ```
 
-## Notes
+## Platforms
 
-- `llm.py` prints whatever the model says, thinking included.
-- `llm/vector/store.py` retrieves up to five closest stored sentences. They are printed before the model response; only your message is passed to llama.cpp.
-- `llm/config.json` has model slots but nothing reads it yet.
+- Anywhere Python and llama.cpp run. Embeddings on CPU.
+
+## Key features
+
+- Prints whatever the model says, thinking included.
+- Remembers sentences you tell it to, and prints the five closest ones before each answer.
+
+## Tech stack
+
+- Python, calling the llama.cpp binary on a GGUF model file.
+- `sentence-transformers` (on PyTorch) for the memory store's embeddings, in `llm/vector/store.py`.
 
 ## Building
 
 Nothing to build.
 
-## Documentation
+## Notes
 
-This file.
+- Only your message is passed to llama.cpp; the retrieved memories are printed, not sent.
+- `llm/config.json` has model slots but nothing reads it yet.
 
 ## Contributing
 
